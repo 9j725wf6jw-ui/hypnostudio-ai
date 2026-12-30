@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080812">
+<title>HypnoStudio AI</title>
+<style>
+:root{--bg:#080812;--panel:#121222;--panel2:#19192d;--line:#292943;--text:#f6f4ff;--muted:#a5a3bd;--pink:#ff4fc8;--cyan:#54e7ff;--violet:#8b6cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#28204c 0,transparent 35%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:20px 17px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:21px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--pink)}.tag{font-size:10px;color:#bcb8d3;border:1px solid var(--line);padding:6px 9px;border-radius:20px}
+main{max-width:760px;margin:auto;padding:0 14px 30px}.hero{padding:10px 4px 17px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:29px;line-height:1.08;margin:8px 0}.hero p{color:var(--muted);line-height:1.5;margin:8px 0}
+.preview{background:#030308;border:1px solid #34304e;border-radius:19px;overflow:hidden;position:relative;box-shadow:0 14px 50px #0008}.preview canvas{display:block;width:100%;aspect-ratio:9/16;max-height:490px;object-fit:contain;background:#05050b}.live{position:absolute;top:12px;left:12px;background:#10101dcc;border:1px solid #ffffff22;border-radius:20px;padding:6px 9px;font-size:10px;letter-spacing:1px}.live i{display:inline-block;width:6px;height:6px;background:#61ffb0;border-radius:50%;margin-right:6px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.panel{background:linear-gradient(145deg,var(--panel),#10101d);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}.panel h2{font-size:14px;margin:0 0 12px}.wide{grid-column:1/-1}.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 8px;text-align:left;font-weight:650;font-size:12px}.mode small{display:block;color:var(--muted);font-weight:400;margin-top:4px}.mode.active{border-color:var(--pink);background:#321b39}
+label{display:flex;justify-content:space-between;color:#d9d6ea;font-size:12px;margin:12px 0 7px}input[type=range]{width:100%;accent-color:var(--pink)}input[type=text]{width:100%;background:#090914;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+button{border:0;border-radius:12px;padding:12px 13px;font-weight:750;font-size:13px;color:#080812;background:linear-gradient(100deg,var(--cyan),#a99aff 55%,var(--pink));width:100%}button.secondary{background:#24243a;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.note{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 2px}.footer{text-align:center;color:#77758e;font-size:10px;padding:20px 5px}
+@media(min-width:650px){.workspace{display:grid;grid-template-columns: minmax(240px, .85fr) minmax(260px,1.15fr);gap:16px;align-items:start}.preview{position:sticky;top:10px}.preview canvas{max-height:650px}.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ Hypno<span>Studio</span> AI</div><div class="tag">ÉDITION CRÉATIVE · V2</div></header>
+<main>
+<section class="hero"><div class="eyebrow">TON ATELIER VISUEL</div><h1>Crée des vidéos<br>qui captivent le regard.</h1><p>Compose des animations hypnotiques, ajuste les effets et prépare tes créations verticales pour les réseaux sociaux.</p></section>
+<div class="workspace">
+<section>
+<div class="preview"><canvas id="stage" width="540" height="960"></canvas><div class="live"><i></i>APERÇU EN DIRECT</div></div>
+<div class="actions"><button id="play">Ⅱ Pause</button><button id="record">● Enregistrer</button></div>
+<div class="actions"><button class="secondary" id="download" disabled>Exporter la vidéo</button><button class="secondary" id="snapshot">Image PNG</button></div>
+<p class="note" id="status">Choisis un style, puis appuie sur Enregistrer pour capturer ton animation.</p>
+</section>
+<section>
+<div class="panel"><h2>01 · Bibliothèque de 100 modèles</h2><label for="template">Choisir un modèle</label><select id="template"></select><p class="note" id="templateInfo">100 variations prêtes à personnaliser, réparties en 4 univers.</p></div>
+<div class="panel"><h2>02 · Choisir un univers</h2><div class="modes">
+<button class="mode active" data-mode="spiral">🌀 Spirale<small>Rotation hypnotique</small></button>
+<button class="mode" data-mode="tunnel">🕳️ Tunnel<small>Profondeur infinie</small></button>
+<button class="mode" data-mode="balls">🔮 Orbes 3D<small>Sphères rebondissantes</small></button>
+<button class="mode" data-mode="kaleido">✧ Kaléidoscope<small>Motifs symétriques</small></button>
+</div></div>
+<div class="panel"><h2>03 · Personnaliser</h2>
+<label for="speed">Vitesse <output id="speedVal">5</output></label><input id="speed" type="range" min="1" max="10" value="5">
+<label for="density">Densité <output id="densityVal">6</output></label><input id="density" type="range" min="2" max="12" value="6">
+<label for="glow">Lueur <output id="glowVal">7</output></label><input id="glow" type="range" min="0" max="10" value="7">
+<label for="color">Couleur principale</label><input id="color" type="range" min="0" max="360" value="295">
+</div>
+<div class="panel"><h2>04 · Idée de création</h2><input id="prompt" type="text" placeholder="Ex. spirale violette très rapide"><p class="note">Décris ton idée : le moteur applique une ambiance et un style approchant, directement dans ton navigateur.</p><button class="secondary" id="inspire">✨ Appliquer mon idée</button></div>
+<div class="panel"><h2>04 · Durée de la vidéo</h2>
+<label for="duration">Durée <output id="durationVal">15</output> secondes</label><input id="duration" type="range" min="0" max="75" step="1" value="15"><label for="durationExact">Saisir une durée précise (secondes)</label><input id="durationExact" type="number" min="0" max="75" step="1" value="15"><p class="note">De 0 à 75 secondes. À 0, l’enregistrement continue jusqu’à ce que tu l’arrêtes manuellement.</p>
+</div>
+<div class="panel"><h2>05 · Ambiance sonore</h2>
+<label for="sound">Son d’arrière-plan</label><select id="sound"><option value="none">🔇 Sans son</option><option value="drone">🌌 Drone méditatif</option><option value="pulse">💓 Pulsation douce</option><option value="chime">✨ Carillons célestes</option><option value="rain">🌧️ Pluie apaisante</option><option value="cosmic">🪐 Atmosphère cosmique</option><option value="wind">🍃 Souffle du vent</option><option value="ocean">🌊 Vagues de l’océan</option></select>
+<label for="volume">Volume <output id="volumeVal">35%</output></label><input id="volume" type="range" min="0" max="100" value="35"><button class="secondary" id="soundTest">▶ Tester l’ambiance</button><p class="note">Le son choisi est intégré à la vidéo exportée. Utilise uniquement des sons dont tu as les droits.</p>
+</div>
+<div class="panel"><h2>06 · Format vidéo</h2><p class="note">Format vertical 9:16 · 540 × 960 px · idéal pour TikTok, Shorts et Reels.</p><button class="secondary" id="reset">↺ Réinitialiser les réglages</button></div>
+</section></div>
+<div class="footer">HYPNOSTUDIO AI · Prototype gratuit V1 · Les animations sont générées sur ton appareil.</div>
+</main>
+<script>
+const c=document.getElementById('stage'),x=c.getContext('2d'),$=id=>document.getElementById(id);
+let mode='spiral',running=true,t=0,raf,recorder,chunks=[],videoBlob=null,stopTimer=null,audioCtx=null,audioStream=null,audioNodes=[],soundPlaying=false,masterGain=null;
+const val=id=>Number($(id).value),hsl=(h,s=95,l=60)=>`hsl(${(h+360)%360} ${s}% ${l}%)`;
+function bg(){x.fillStyle='#05050b';x.fillRect(0,0,c.width,c.height)}
+function glow(color,blur){x.shadowColor=color;x.shadowBlur=blur}
+function spiral(){let cx=270,cy=480,n=val('density')*95,rot=t*.012*val('speed');for(let i=0;i<n;i++){let a=i*.105+rot,r=3+i*1.03,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r,sz=2.2+(i%7)*.35,col=hsl(val('color')+i*.23);x.fillStyle=col;glow(col,val('glow')*2);x.beginPath();x.arc(px,py,sz,0,Math.PI*2);x.fill()}x.shadowBlur=0}
+function tunnel(){let cx=270,cy=480,count=val('density')+5;for(let j=0;j<count;j++){let z=((j/count+t*.002*val('speed'))%1),r=30+z*560, hue=val('color')+j*22;x.lineWidth=3+z*4;x.strokeStyle=hsl(hue,95,45+z*20);glow(x.strokeStyle,val('glow')*3);x.beginPath();for(let k=0;k<=120;k++){let a=k/120*Math.PI*2,rr=r*(1+.08*Math.sin(a*8+t*.02));let px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;x.lineTo(px,py)}x.stroke()}x.shadowBlur=0}
+function balls(){let count=val('density')+3;for(let i=0;i<count;i++){let a=t*.012*(val('speed')*.2)+i*2.4,xx=270+Math.sin(a*(1+i*.04))*185,yy=480+Math.cos(a*1.4+i)*340,r=20+(Math.sin(a*2)+1)*16,col=hsl(val('color')+i*27);let g=x.createRadialGradient(xx-r*.35,yy-r*.4,2,xx,yy,r);g.addColorStop(0,'#fff');g.addColorStop(.2,hsl(val('color')+i*27,100,78));g.addColorStop(1,hsl(val('color')+i*27,90,30));x.fillStyle=g;glow(col,val('glow')*4);x.beginPath();x.arc(xx,yy,r,0,Math.PI*2);x.fill()}x.shadowBlur=0}
+function kaleido(){let cx=270,cy=480,arms=val('density')+4,turn=t*.008*val('speed');for(let a=0;a<arms;a++){x.save();x.translate(cx,cy);x.rotate(a*Math.PI*2/arms+turn);for(let j=0;j<9;j++){let r=45+j*42,sz=18+j*3,col=hsl(val('color')+a*17+j*13);x.fillStyle=col;glow(col,val('glow')*2);x.beginPath();x.moveTo(0,-r-sz);x.quadraticCurveTo(70+j*4,-r,0,-r+sz);x.quadraticCurveTo(-70-j*4,-r,0,-r-sz);x.fill()}x.restore()}x.shadowBlur=0}
+function draw(){bg();if(mode==='spiral')spiral();if(mode==='tunnel')tunnel();if(mode==='balls')balls();if(mode==='kaleido')kaleido();t++;if(running)raf=requestAnimationFrame(draw)}
+const templates=[];
+const families=[['spiral','🌀 Spirales'],['tunnel','🕳️ Tunnels'],['balls','🔮 Orbes'],['kaleido','✧ Kaléidoscopes']];
+const adjectives=['Nébuleuse','Velours','Électrique','Cristal','Infini','Aurora','Prisme','Fluide','Galaxie','Onirique','Vortex','Lunaire','Opaline','Hypnotique','Émeraude','Saphir','Cosmique','幻','Spectral','Iridescent','Floral','Abyssal','Solaire','Céleste','Mystique'];
+const hues=[280,195,320,45,165,220,260,5,125,190,300,35,240,275,150,205,290,330,180,255,90,215,15,185,310];
+families.forEach((f,fi)=>adjectives.forEach((a,i)=>templates.push({name:`${String(templates.length+1).padStart(3,'0')} · ${a} ${f[1].replace(/^\S+ /,'')}`,mode:f[0],speed:2+(i*3+fi)%9,density:3+(i+fi*2)%10,glow:3+(i*2+fi)%8,color:hues[i]})));
+const ts=$('template');templates.forEach((q,i)=>{let o=document.createElement('option');o.value=i;o.textContent=q.name;ts.appendChild(o)});
+function applyTemplate(i){let q=templates[Number(i)];mode=q.mode;$('speed').value=q.speed;$('density').value=q.density;$('glow').value=q.glow;$('color').value=q.color;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));['speed','density','glow'].forEach(id=>$(id+'Val').textContent=$(id).value);$('templateInfo').textContent=`Modèle ${Number(i)+1}/100 · ${q.name} · réglages modifiables à volonté.`}
+ts.onchange=()=>applyTemplate(ts.value);applyTemplate(0);
+function stopAudio(){audioNodes.forEach(n=>{try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}});audioNodes=[];soundPlaying=false;$('soundTest').textContent='▶ Tester l’ambiance'}
+async function makeAudio(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();stopAudio();let dest=audioCtx.createMediaStreamDestination(),gain=audioCtx.createGain();gain.gain.value=val('volume')/100*.22;gain.connect(dest);gain.connect(audioCtx.destination);masterGain=gain;let type=$('sound').value;if(type==='none')return dest;const osc=(freq,wave='sine',amp=.25)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=wave;o.frequency.value=freq;g.gain.value=amp;o.connect(g);g.connect(gain);o.start();audioNodes.push(o,g);return o};
+if(type==='drone'){osc(55);osc(82.4,'sine',.13);osc(110,'sine',.08)}
+if(type==='pulse'){let o=osc(110,'sine',.35),l=audioCtx.createOscillator(),lg=audioCtx.createGain();l.frequency.value=.22;lg.gain.value=38;l.connect(lg);lg.connect(o.frequency);l.start();audioNodes.push(l,lg)}
+if(type==='chime'){[261.63,329.63,392,523.25].forEach((f,i)=>{let o=osc(f,'sine',.055);o.detune.value=i*3})}
+if(type==='cosmic'){osc(48);osc(72,'triangle',.12);osc(144,'sine',.07);let l=audioCtx.createOscillator(),g=audioCtx.createGain();l.frequency.value=.08;g.gain.value=16;l.connect(g);g.connect(audioNodes[0].frequency);l.start();audioNodes.push(l,g)}
+if(type==='wind'){let o=osc(174,'sine',.10),l=audioCtx.createOscillator(),g=audioCtx.createGain();l.frequency.value=.11;g.gain.value=70;l.connect(g);g.connect(o.frequency);l.start();audioNodes.push(l,g)}
+if(type==='ocean'){let o=osc(82,'sine',.20),l=audioCtx.createOscillator(),g=audioCtx.createGain();l.frequency.value=.07;g.gain.value=35;l.connect(g);g.connect(o.frequency);l.start();audioNodes.push(l,g)}
+if(type==='rain'){let buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*2,audioCtx.sampleRate),d=buffer.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;let src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter();src.buffer=buffer;src.loop=true;filter.type='lowpass';filter.frequency.value=1100;src.connect(filter);filter.connect(gain);src.start();audioNodes.push(src,filter)}
+audioStream=dest.stream;return dest}
+$('duration').oninput=()=>{$('durationVal').textContent=$('duration').value;$('durationExact').value=$('duration').value};$('durationExact').oninput=()=>{let n=Math.max(0,Math.min(75,Math.round(Number($('durationExact').value)||0)));$('duration').value=n;$('durationVal').textContent=n};$('durationExact').onchange=()=>{$('durationExact').value=$('duration').value};
+$('volume').oninput=()=>{$('volumeVal').textContent=$('volume').value+'%';if(masterGain)masterGain.gain.setTargetAtTime(val('volume')/100*.22,audioCtx.currentTime,.04)};
+$('soundTest').onclick=async()=>{try{if(soundPlaying){stopAudio();$('status').textContent='Ambiance arrêtée.';return}await makeAudio();soundPlaying=true;$('soundTest').textContent='■ Arrêter le son';$('status').textContent='Ambiance sonore en lecture. Appuie de nouveau sur Arrêter le son pour couper.'}catch(e){$('status').textContent='Audio indisponible sur ce navigateur.'}};
+function start(){cancelAnimationFrame(raf);draw()}start();
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'Ⅱ Pause':'▶ Reprendre';if(running)start();else cancelAnimationFrame(raf)};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(q=>q.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode});
+['speed','density','glow'].forEach(id=>$(id).oninput=()=>$(id+'Val').textContent=$(id).value);
+$('reset').onclick=()=>{ $('duration').value=15;$('durationExact').value=15;$('durationVal').textContent='15';$('volume').value=35;$('volumeVal').textContent='35%';$('sound').value='none';['speed','density','glow'].forEach((id,i)=>{$(id).value=[5,6,7][i];$(id+'Val').textContent=$(id).value});$('color').value=295;$('prompt').value='';};
+$('inspire').onclick=()=>{let p=$('prompt').value.toLowerCase();if(p.includes('tunnel')||p.includes('trou'))mode='tunnel';else if(p.includes('balle')||p.includes('orbe')||p.includes('boule'))mode='balls';else if(p.includes('kaleido')||p.includes('sym'))mode='kaleido';else mode='spiral';document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));if(p.includes('rapide')||p.includes('vite'))$('speed').value=9;if(p.includes('lent'))$('speed').value=2;if(p.includes('bleu'))$('color').value=195;if(p.includes('rouge'))$('color').value=5;if(p.includes('vert'))$('color').value=125;if(p.includes('violet'))$('color').value=280;['speed','density','glow'].forEach(id=>$(id+'Val').textContent=$(id).value);};
+$('snapshot').onclick=()=>{let a=document.createElement('a');a.download='hypnostudio-image.png';a.href=c.toDataURL('image/png');a.click()};
+$('record').onclick=async()=>{if(!('MediaRecorder'in window)||!c.captureStream){$('status').textContent="L'enregistrement vidéo n'est pas pris en charge par ce navigateur. Essaie un navigateur récent.";return}
+if(recorder&&recorder.state==='recording'){recorder.stop();$('record').textContent='● Enregistrer';$('status').textContent='Préparation de ta vidéo…';return}
+chunks=[];let stream=c.captureStream(30),opts={};try{let audio=await makeAudio();audio.getAudioTracks().forEach(track=>stream.addTrack(track))}catch(e){}if(MediaRecorder.isTypeSupported('video/mp4;codecs=h264'))opts.mimeType='video/mp4;codecs=h264';else if(MediaRecorder.isTypeSupported('video/webm;codecs=vp9'))opts.mimeType='video/webm;codecs=vp9';else if(MediaRecorder.isTypeSupported('video/webm'))opts.mimeType='video/webm';
+try{recorder=new MediaRecorder(stream,opts)}catch(e){$('status').textContent="Impossible de démarrer l'enregistrement sur ce navigateur.";return}
+recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{if(stopTimer)clearTimeout(stopTimer);stopAudio();videoBlob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});$('download').disabled=false;$('status').textContent=`Vidéo prête (${Math.round(videoBlob.size/1024)} Ko). Appuie sur « Exporter la vidéo ».`};recorder.start();$('record').textContent='■ Arrêter';let seconds=val('duration');$('status').textContent=seconds?`Enregistrement en cours · arrêt automatique dans ${seconds} s.`:'Enregistrement en cours · arrêt manuel (durée libre).';if(seconds>0)stopTimer=setTimeout(()=>{if(recorder&&recorder.state==='recording')recorder.stop();$('record').textContent='● Enregistrer'},seconds*1000)};
+$('download').onclick=()=>{if(!videoBlob)return;let url=URL.createObjectURL(videoBlob),a=document.createElement('a');a.href=url;a.download=videoBlob.type.includes('mp4')?'hypnostudio-video.mp4':'hypnostudio-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};
+</script>
+</body></html>
